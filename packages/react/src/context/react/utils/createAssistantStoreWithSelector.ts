@@ -88,11 +88,7 @@ export const createAssistantStoreWithSelector = <T extends Selectors>(
   const actions = Object.create(store.actions);
   Object.entries(selectors).forEach(([propName, selector]) => {
     if (propName === "meta") return;
-    Object.defineProperty(actions, propName, {
-      get() {
-        return selector.action(actions, getState);
-      },
-    });
+    actions[propName] = selector.action(actions, getState);
   });
 
   return {

@@ -5,10 +5,7 @@ import { MessageRole, RunConfig } from "../types/AssistantTypes";
 import { tapRefValue } from "./util-hooks/tapRefValue";
 import { tapSubscribable } from "./util-hooks/tapSubscribable";
 import { tapActions } from "../utils/tap-store";
-
-export type AttachmentClientActions = {
-  readonly remove: () => Promise<void>;
-};
+import { AttachmentClientActions } from "./AttachmentClient";
 
 export type ComposerClientState = {
   readonly text: string;

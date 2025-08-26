@@ -10,7 +10,6 @@ import { MessageRuntime } from "../api/MessageRuntime";
 import { tapSubscribable } from "./util-hooks/tapSubscribable";
 import { tapRefValue } from "./util-hooks/tapRefValue";
 import {
-  AttachmentClientActions,
   ComposerClient,
   ComposerClientActions,
   ComposerClientState,
@@ -27,6 +26,7 @@ import {
 } from "../runtimes/core/ThreadRuntimeCore";
 import { RunConfig } from "../types/AssistantTypes";
 import { tapLookupResources } from "./util-hooks/tapLookupResources";
+import { AttachmentClientActions } from "./AttachmentClient";
 
 export type MessageClientState = ThreadMessage & {
   readonly parentId: string | null;

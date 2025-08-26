@@ -10,6 +10,9 @@ import {
 } from "../../client/AssistantClient";
 import { ThreadViewportProvider } from "./ThreadViewportProvider";
 import { createAssistantStoreWithSelector } from "../react/utils/createAssistantStoreWithSelector";
+import { MessageClientActions } from "../../client/MessageClient";
+import { MessagePartClientActions } from "../../client/MessagePartClient";
+import { AttachmentClientActions } from "../../client/AttachmentClient";
 
 export namespace AssistantProvider {
   export type Props = PropsWithChildren<{
@@ -71,9 +74,13 @@ const AssistantProvider: FC<PropsWithChildren<{ client: AssistantClient }>> = ({
           );
         },
         action: () => {
-          throw new Error(
-            "No message context available. You can only access message context inside <ThreadPrimitive.Messages>",
-          );
+          return new Proxy({} as MessageClientActions, {
+            get() {
+              throw new Error(
+                "No message context available. You can only access message context inside <ThreadPrimitive.Messages>",
+              );
+            },
+          });
         },
       },
       part: {
@@ -83,9 +90,13 @@ const AssistantProvider: FC<PropsWithChildren<{ client: AssistantClient }>> = ({
           );
         },
         action: () => {
-          throw new Error(
-            "No part context available. You can only access part context inside <ThreadPrimitive.Messages>",
-          );
+          return new Proxy({} as MessagePartClientActions, {
+            get() {
+              throw new Error(
+                "No part context available. You can only access part context inside <ThreadPrimitive.Messages>",
+              );
+            },
+          });
         },
       },
       attachment: {
@@ -95,9 +106,13 @@ const AssistantProvider: FC<PropsWithChildren<{ client: AssistantClient }>> = ({
           );
         },
         action: () => {
-          throw new Error(
-            "No attachment context available. You can only access attachment context inside <ThreadPrimitive.Messages>",
-          );
+          return new Proxy({} as AttachmentClientActions, {
+            get() {
+              throw new Error(
+                "No attachment context available. You can only access attachment context inside <ThreadPrimitive.Messages>",
+              );
+            },
+          });
         },
       },
       meta: {

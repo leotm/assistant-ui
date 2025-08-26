@@ -134,7 +134,7 @@ export type ThreadClientActions = {
   /**
    * @deprecated This API is still under active development and might change without notice.
    */
-  stopSpeaking: () => void;
+  stopSpeaking(): void;
 
   unstable_on(event: ThreadRuntimeEventType, callback: () => void): Unsubscribe;
 };
@@ -142,7 +142,7 @@ export type ThreadClientActions = {
 const MessageClientAtIndex = resource(
   ({ runtime, index }: { runtime: ThreadRuntime; index: number }) => {
     const messageRuntime = tapMemo(
-      () => runtime.getMesssageByIndex(index),
+      () => runtime.getMessageByIndex(index),
       [runtime, index],
     );
 

@@ -29,11 +29,13 @@ import {
   ThreadClientState,
 } from "../../client/ThreadClient";
 import {
-  AttachmentClientActions,
   ComposerClientActions,
   ComposerClientState,
 } from "../../client/ComposerClient";
-import { AttachmentClientState } from "../../client/AttachmentClient";
+import {
+  AttachmentClientActions,
+  AttachmentClientState,
+} from "../../client/AttachmentClient";
 
 export type AssistantState = AssistantClientState & {
   threadListItem: ThreadListItemClientState;
