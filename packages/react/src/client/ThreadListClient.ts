@@ -26,14 +26,14 @@ export type ThreadListClientState = {
 };
 
 export type ThreadListClientActions = {
-  readonly switchToThread: (threadId: string) => void;
-  readonly switchToNewThread: () => void;
-  readonly item: (
+  switchToThread(threadId: string): void;
+  switchToNewThread(): void;
+  item(
     threadIdOrOptions:
       | string
       | { id: string }
       | { index: number; archived: boolean },
-  ) => ThreadListItemClientActions;
+  ): ThreadListItemClientActions;
 
   readonly main: ThreadClientActions;
 };

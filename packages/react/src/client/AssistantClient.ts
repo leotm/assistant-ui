@@ -10,10 +10,7 @@ import { ToolCallMessagePartComponent } from "../types/MessagePartComponentTypes
 
 export type AssistantToolUIState = Record<string, ToolCallMessagePartComponent>;
 export type AssistantToolUIActions = {
-  readonly setToolUI: (
-    toolName: string,
-    render: ToolCallMessagePartComponent,
-  ) => void;
+  setToolUI(toolName: string, render: ToolCallMessagePartComponent): void;
 };
 
 export const AssistantToolUIClient = resource(() => {

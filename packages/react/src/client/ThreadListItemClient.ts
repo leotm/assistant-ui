@@ -10,20 +10,17 @@ export type ThreadListItemClientState = {
 };
 
 export type ThreadListItemClientActions = {
-  readonly switchTo: () => void;
-  readonly rename: (newTitle: string) => void;
-  readonly archive: () => void;
-  readonly unarchive: () => void;
-  readonly delete: () => void;
-  readonly generateTitle: () => void;
-  readonly initialize: () => Promise<{
-    remoteId: string;
-    externalId: string | undefined;
-  }>;
-  readonly detach: () => void;
+  switchTo(): void;
+  rename(newTitle: string): void;
+  archive(): void;
+  unarchive(): void;
+  delete(): void;
+  generateTitle(): void;
+  initialize(): Promise<{ remoteId: string; externalId: string | undefined }>;
+  detach(): void;
 
-  readonly unstable_on: (
+  unstable_on(
     event: ThreadListItemEventType,
     callback: () => void,
-  ) => Unsubscribe;
+  ): Unsubscribe;
 };

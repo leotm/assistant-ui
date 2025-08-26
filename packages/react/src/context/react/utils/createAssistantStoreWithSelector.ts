@@ -23,7 +23,7 @@ type Selectors = { [K in SelectorKey]?: SelectorConfig<K> } & {
 
 class ProxiedAssistantState implements AssistantState {
   constructor(
-    public readonly store: AssistantApi,
+    public readonly getState: () => AssistantState,
     selectors: Omit<Selectors, "meta">,
   ) {
     Object.entries(selectors).forEach(([propName, selector]) => {
@@ -36,40 +36,35 @@ class ProxiedAssistantState implements AssistantState {
   }
 
   get threads() {
-    return this.store.getState().threads;
+    return this.getState().threads;
   }
 
   get toolUIs() {
-    return this.store.getState().toolUIs;
+    return this.getState().toolUIs;
   }
 
   get threadListItem() {
-    return this.store.getState().threadListItem;
+    return this.getState().threadListItem;
   }
 
   get thread() {
-    return this.store.getState().thread;
+    return this.getState().thread;
   }
 
   get composer() {
-    return this.store.getState().composer;
+    return this.getState().composer;
   }
 
   get message() {
-    const message = this.store.getState().message;
-    if (!message)
-      throw new Error(
-        "No message context available. You can only access message context inside <ThreadPrimitive.Messages>",
-      );
-    return this.store.getState().message;
+    return this.getState().message;
   }
 
   get part() {
-    return this.store.getState().part;
+    return this.getState().part;
   }
 
   get attachment() {
-    return this.store.getState().attachment;
+    return this.getState().attachment;
   }
 }
 
@@ -81,7 +76,11 @@ export const createAssistantStoreWithSelector = <T extends Selectors>(
   { meta, ...selectors }: T,
 ): AssistantApi => {
   const stateProxy = new ProxiedAssistantState(
-    store as AssistantApi,
+    store.getState as () => AssistantState,
+    selectors,
+  );
+  const initialStateProxy = new ProxiedAssistantState(
+    store.getInitialState as () => AssistantState,
     selectors,
   );
   const getState = () => stateProxy;
@@ -98,6 +97,7 @@ export const createAssistantStoreWithSelector = <T extends Selectors>(
 
   return {
     getState,
+    getInitialState: () => initialStateProxy,
     subscribe: store.subscribe,
     actions,
     meta: {

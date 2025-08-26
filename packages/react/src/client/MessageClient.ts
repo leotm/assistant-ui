@@ -51,31 +51,29 @@ export type MessageClientState = ThreadMessage & {
 export type MessageClientActions = {
   readonly composer: ComposerClientActions;
 
-  readonly reload: (config?: { runConfig?: RunConfig }) => void;
+  reload(config?: { runConfig?: RunConfig }): void;
   /**
    * @deprecated This API is still under active development and might change without notice.
    */
-  readonly speak: () => void;
+  speak(): void;
   /**
    * @deprecated This API is still under active development and might change without notice.
    */
-  readonly stopSpeaking: () => void;
-  readonly submitFeedback: (feedback: {
-    type: "positive" | "negative";
-  }) => void;
-  readonly switchToBranch: (options: {
+  stopSpeaking(): void;
+  submitFeedback(feedback: { type: "positive" | "negative" }): void;
+  switchToBranch(options: {
     position?: "previous" | "next";
     branchId?: string;
-  }) => void;
-  readonly getCopyText: () => string;
+  }): void;
+  getCopyText(): string;
 
-  readonly part: (
-    queselectorry: { index: number } | { toolCallId: string },
+  part: (
+    selector: { index: number } | { toolCallId: string },
   ) => MessagePartClientActions;
-  readonly attachment: (selector: { index: number }) => AttachmentClientActions;
+  attachment(selector: { index: number }): AttachmentClientActions;
 
-  readonly setIsCopied: (value: boolean) => void;
-  readonly setIsHovering: (value: boolean) => void;
+  setIsCopied(value: boolean): void;
+  setIsHovering(value: boolean): void;
 };
 
 const MessagePartByIndex = resource(

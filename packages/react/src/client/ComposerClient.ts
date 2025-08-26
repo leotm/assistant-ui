@@ -23,17 +23,16 @@ export type ComposerClientState = {
 };
 
 export type ComposerClientActions = {
-  readonly setText: (text: string) => void;
-  readonly setRole: (role: MessageRole) => void;
-  readonly setRunConfig: (runConfig: RunConfig) => void;
-  readonly addAttachment: (file: File) => Promise<void>;
-  readonly clearAttachments: () => Promise<void>;
-  readonly reset: () => Promise<void>;
-  readonly send: () => void;
-  readonly cancel: () => void;
-  readonly beginEdit: () => void;
-
-  readonly attachment: (selector: { index: number }) => AttachmentClientActions;
+  setText(text: string): void;
+  setRole(role: MessageRole): void;
+  setRunConfig(runConfig: RunConfig): void;
+  addAttachment(file: File): Promise<void>;
+  clearAttachments(): Promise<void>;
+  attachment(selector: { index: number }): AttachmentClientActions;
+  reset(): Promise<void>;
+  send(): void;
+  cancel(): void;
+  beginEdit(): void;
 };
 
 export const ComposerClient = resource(
