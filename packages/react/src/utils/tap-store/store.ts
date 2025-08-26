@@ -23,8 +23,11 @@ export const asStore = resource(
   <TState, TActions, TProps>(
     element: ResourceElement<StoreResult<TState, TActions>, TProps>,
   ): Store<TState, TActions> => {
-    // TODO createResource can't be called here because it automatically mounts
-    const resource = tapMemo(() => createResource(element), [element.type]);
+    const resource = tapMemo(
+      () => createResource(element, true),
+      [element.type],
+    );
+
     tapEffect(() => {
       resource.updateInput(element.props);
     });

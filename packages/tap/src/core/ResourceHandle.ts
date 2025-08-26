@@ -7,7 +7,6 @@ import {
 } from "./ResourceFiber";
 import { UpdateScheduler } from "./scheduler";
 import { tapRef } from "../hooks/tap-ref";
-import { tapEffect } from "../hooks/tap-effect";
 import { tapState } from "../hooks/tap-state";
 import { tapMemo } from "../hooks/tap-memo";
 import { tapInlineResource } from "../hooks/tap-inline-resource";
@@ -24,6 +23,7 @@ const HandleWrapperResource = <R, P>({
   onDispose,
 }: {
   element: ResourceElement<R, P>;
+  onUpdateInput: () => void;
   onDispose: () => void;
 }): ResourceHandle<R, P> => {
   const [props, setProps] = tapState(element.props);
@@ -31,12 +31,11 @@ const HandleWrapperResource = <R, P>({
   const subscribers = tapRef(new Set<() => void>()).current;
   const valueRef = tapRef(value);
 
-  tapEffect(() => {
-    if (value !== valueRef.current) {
-      valueRef.current = value;
-      subscribers.forEach((callback) => callback());
-    }
-  }, [value]);
+  // this is OK here because there is no concurrent rendering
+  if (value !== valueRef.current) {
+    valueRef.current = value;
+    subscribers.forEach((callback) => callback());
+  }
 
   const handle = tapMemo(
     () => ({
@@ -59,15 +58,22 @@ const HandleWrapperResource = <R, P>({
 
 export const createResource = <R, P>(
   element: ResourceElement<R, P>,
+  delayMount = false,
 ): ResourceHandle<R, P> => {
+  let isMounted = !delayMount;
   const props = {
     element,
+    onUpdateInput: () => {
+      if (isMounted) return;
+      isMounted = true;
+      scheduler.markDirty();
+    },
     onDispose: () => unmountResource(fiber),
   };
 
   const scheduler = new UpdateScheduler(() => {
     const result = renderResource(fiber, props);
-    commitResource(fiber, result);
+    if (isMounted) commitResource(fiber, result);
   });
 
   const fiber = createResourceFiber(HandleWrapperResource<R, P>, () =>
@@ -75,7 +81,6 @@ export const createResource = <R, P>(
   );
 
   const result = renderResource(fiber, props);
-  commitResource(fiber, result);
-
+  if (isMounted) commitResource(fiber, result);
   return result.state;
 };

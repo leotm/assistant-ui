@@ -31,7 +31,7 @@ export function commitRender<R, P>(
         }
 
         try {
-          if (effectCell.cleanup) {
+          if (effectCell.mounted && effectCell.cleanup) {
             effectCell.cleanup();
           }
         } finally {
@@ -64,7 +64,7 @@ export function cleanupAllEffects<R, P>(executionContext: ResourceFiber<R, P>) {
   // Run cleanups in reverse order
   for (let i = executionContext.cells.length - 1; i >= 0; i--) {
     const cell = executionContext.cells[i];
-    if (cell?.type === "effect" && cell.cleanup) {
+    if (cell?.type === "effect" && cell.mounted && cell.cleanup) {
       try {
         cell.cleanup();
       } finally {
